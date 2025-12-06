@@ -1,0 +1,16 @@
+header {
+    background-color: #90a6bc;
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content:start;
+    gap: 50px;
+}
+
+nav{
+    
+    display: flex;
+    justify-content:first baseline;
+    align-items: start;
+    gap: 20px;
+}

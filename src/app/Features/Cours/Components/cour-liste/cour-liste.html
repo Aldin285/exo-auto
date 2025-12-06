@@ -1,0 +1,13 @@
+
+<h1> Liste des Cours </h1>
+
+@for (cours of coursApi$ | async; track cours) {
+    <app-cour-item 
+        [cours]="cours" 
+        (DetailClick)="detailCours($event)" 
+        (ModifyClick)="modifyCours()" 
+        (DeleteClick)="deleteCours()">
+    </app-cour-item>
+}@empty {
+    <p>Aucun cours disponible.</p>
+} 

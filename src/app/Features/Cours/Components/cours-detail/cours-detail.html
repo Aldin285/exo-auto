@@ -1,0 +1,42 @@
+
+ <nav><a routerLink="/cours">← Ma liste de cours</a></nav><br/><br/>
+<h1>Cours en détail : </h1>
+
+@if (lesson) {
+    <div class="CoursDetail">
+        <p>Title : {{lesson.title}}</p>
+        <p>Catégorie : {{lesson.categorie}}</p>
+        <p>Résumé Court : {{lesson.details}}</p>
+        <p>Résumé Court : {{lesson.niveau}}</p>
+        <p>Résumé Court : {{lesson.resumeCourt}}</p>
+        <p>Fichiers PDF :</p>
+        <ul>
+            @for (pdf of lesson.PDF; track pdf) {
+                <li>{{pdf}}</li>
+            }@empty {
+                <p>Aucun fichier PDF disponible.</p>
+            }
+        </ul>
+
+        <p>Annexe : </p>
+         <ul>
+            @for (anx of lesson.annexe; track anx) {
+                <li>{{anx}}</li>
+            }@empty {
+                <p>Aucun fichier Annexe disponible.</p>
+            }
+        </ul>
+
+        <p>Media :</p>
+         <ul>
+            @for (media of lesson.media; track media) {
+                <li>{{media}}</li>
+            }@empty {
+                <p>Aucun fichier Media disponible.</p>
+            }
+        </ul>
+
+    </div>
+}@else {
+    <p>Aucun détail sur ce cours.</p>
+}
