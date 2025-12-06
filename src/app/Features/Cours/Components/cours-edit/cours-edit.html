@@ -1,0 +1,52 @@
+<h1>Modifier le cours : </h1>
+<br/>
+<br/>
+
+<form [formGroup]="groupForm" (ngSubmit)="EditCours()">
+
+    <label>Titre : </label>
+    <input type="text" formControlName="titre" placeholder="Titre du cours"/>
+    <br/><br/>
+
+    <label>Categorie : </label>
+   <select formControlName="categorie">
+        <option [value]="HTML">HTML</option>
+        <option [value]="CSS" >CSS</option>
+        <option [value]="JAVASCRIPT" >JAVASCRIPT</option>
+    </select>
+    <br/><br/>
+
+     <label>Detail : </label>
+    <input type="text" formControlName="detail" placeholder="Détail du cours..."/>
+    <br/><br/>
+
+     <label>Prerequis : </label>
+    <input type="text" formControlName="prerequis" placeholder="Prérequis du cours"/>
+    <br/><br/>
+
+     <label>Niveau : </label>
+   <select formControlName="niveau">
+        <option [value]="DEBUTANT" selected>Débutant</option>
+        <option [value]="INTERMEDIAIRE" >Intermédiaire</option>
+        <option [value]="AVANCE" >Avancé</option>
+    </select>
+    <br/><br/>
+
+     <label>Résumé Court : </label>
+    <input type="text" formControlName="resumeCourt" placeholder="Résumé court du cours..."/>
+    <br/><br/>
+
+    @if(groupForm.hasError("NoChanges")&& (groupForm.touched || groupForm.dirty)) {
+        <p style="color:red;">Aucun changement détecté. Veuillez modifier au moins un champ.</p>
+
+    }
+    
+    @if(errorMessage) {
+        <p style="color:red;">{{errorMessage}}</p>
+    }
+
+    <button type="submit" [disabled]="groupForm.invalid">Modifier le cours</button>
+
+</form>
+ <br/><br/>
+<button routerLink="/cours">Annuler</button>

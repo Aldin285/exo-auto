@@ -34,15 +34,15 @@ export class CoursItem {
   @Output()  DeleteClick= new EventEmitter();
 
   onDetailClick(id: number){
-    console.log("Detail Clicked from child");
+    // console.log("Detail Clicked from child");
     this.DetailClick.emit(id);
   }
-  onModifyClick(){
-    this.ModifyClick.emit();
-    console.log("Modify Clicked from child");
+  onModifyClick(id: number){
+    this.ModifyClick.emit(id);
+    // console.log("Modify Clicked from child");
   }
-  onDeleteClick(){
-    this.DeleteClick.emit();
+  onDeleteClick(id: number){
+    this.DeleteClick.emit(id);
     console.log("Delete Clicked from child");
   }
 }

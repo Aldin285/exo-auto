@@ -4,6 +4,7 @@ import { CoursStore } from '../../Store/cours.store';
 import { BehaviorSubject, tap } from 'rxjs';
 import { Observable } from 'rxjs';
 import { CoursPedaDto } from '../../Models/CoursPedaDto';
+import { CreateModifyCoursDto } from '../../Models/CreateModifyCoursDto';
 
 @Injectable({
   providedIn: 'root',
@@ -28,13 +29,25 @@ export class CoursService {
     GetByIdCours(id: number): Observable<CoursPedaDto>{
        return this.apiService.GetByIdAPi(id).pipe(
         tap((cours)=>{this.coursStore.getCoursById(cours.id)})
-       )
-
-      // return this.apiService.GetByIdAPi(id).pipe(
-      //   tap(()=>{this.coursStore.getCoursById(id)})
-      // );
+       );
     }
 
+    AddCours(cours: CreateModifyCoursDto){
+      return this.apiService.AddCoursApi(cours).pipe(
+        tap((newCours) => { this.coursStore.AddCours(newCours); })
+      );
+    }
 
-  
+    UpdateCours(id: number, cours: CreateModifyCoursDto){
+      return this.apiService.UpdateCoursAPi(id, cours).pipe(
+        tap((updatedCours) => { this.coursStore.UpdateCours(id,updatedCours); })
+      );
+    }
+
+    deleteCours(id: number){
+      return this.apiService.DeleteCoursAPi(id).pipe(
+        tap(() => {this.coursStore.DeleteCours(id);})
+      );
+    }
+
 }

@@ -1,0 +1,41 @@
+<h1>Ajouter un nouveaux cours : </h1>
+<br/>
+<br/>
+
+<form [formGroup]="groupForm" (ngSubmit)="AddCours()">
+
+    <label>Titre : </label>
+    <input type="text" formControlName="titre" placeholder="Titre du cours"/>
+    <br/><br/>
+
+    <label>Categorie : </label>
+   <select formControlName="categorie">
+        <option [value]="HTML" selected>HTML</option>
+        <option [value]="CSS" >CSS</option>
+        <option [value]="JAVASCRIPT" >JAVASCRIPT</option>
+    </select>
+    <br/><br/>
+
+     <label>Detail : </label>
+    <input type="text" formControlName="detail" placeholder="Détail du cours..."/>
+    <br/><br/>
+
+     <label>Prerequis : </label>
+    <input type="text" formControlName="prerequis" placeholder="Prérequis du cours"/>
+    <br/><br/>
+
+     <label>Niveau : </label>
+   <select formControlName="niveau">
+        <option [value]="DEBUTANT" selected>Débutant</option>
+        <option [value]="INTERMEDIAIRE" >Intermédiaire</option>
+        <option [value]="AVANCE" >Avancé</option>
+    </select>
+    <br/><br/>
+
+     <label>Résumé Court : </label>
+    <input type="text" formControlName="resumeCourt" placeholder="Résumé court du cours..."/>
+    <br/><br/>
+
+    <button type="submit" [disabled]="groupForm.invalid">Ajouter le cours</button>
+
+</form>

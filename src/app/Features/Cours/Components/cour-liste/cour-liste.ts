@@ -6,11 +6,11 @@ import { CoursService } from '../../Service/service/cours-service';
 import { Observable } from 'rxjs';
 import { CoursItem } from '../cour-item/cour-item';
 import { AsyncPipe } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cour-liste',
-  imports: [CoursItem, AsyncPipe],
+  imports: [CoursItem, AsyncPipe, RouterLink],
   templateUrl: './cour-liste.html',
   styleUrl: './cour-liste.css',
 })
@@ -29,11 +29,13 @@ export class CourListe {
     console.log("Detail Clicked from parent");
     this.router.navigate([`/cours/${id}`]);
   }
-  modifyCours(){
-    console.log("Modify Clicked from parent");
+  modifyCours(id:number){
+    // console.log("Modify Clicked from parent with id:", id);
+    this.router.navigate([`/cours/edit/${id}`]);
   }
-  deleteCours(){
+  deleteCours(id:number){
     console.log("Delete Clicked from parent");
+    this.coursService.deleteCours(id).subscribe();
   }
 
 

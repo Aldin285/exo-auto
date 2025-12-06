@@ -1,12 +1,16 @@
 
-<h1> Liste des Cours </h1>
+<div>
+    <h1> Liste des Cours </h1>
+  <a routerLink="add">+ Ajouter un cours</a>
+</div>
+    
 
 @for (cours of coursApi$ | async; track cours) {
     <app-cour-item 
         [cours]="cours" 
         (DetailClick)="detailCours($event)" 
-        (ModifyClick)="modifyCours()" 
-        (DeleteClick)="deleteCours()">
+        (ModifyClick)="modifyCours($event)" 
+        (DeleteClick)="deleteCours($event)">
     </app-cour-item>
 }@empty {
     <p>Aucun cours disponible.</p>

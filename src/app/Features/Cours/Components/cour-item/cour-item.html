@@ -1,13 +1,13 @@
 
 <div class="Cours">
     <div class="coursFlexRow">
-        <p>{{cours.title}}--Catégorie: {{HTML}}--{{cours.resumeCourt}}</p>
+        <p>{{cours.title}}--Catégorie: {{cours.categorie}}--{{cours.resumeCourt}}</p>
     </div>
 
     <div class="BoutonFlexRow">
         <button (click)="onDetailClick(cours.id)">Détail</button>
-        <button (click)="onModifyClick()">Modifier</button>
-        <button (click)="onDeleteClick()">Supprimer</button>
+        <button (click)="onModifyClick(cours.id)">Modifier</button>
+        <button (click)="onDeleteClick(cours.id)">Supprimer</button>
 
     </div>
     

@@ -85,7 +85,51 @@ export class MockApiInterceptor implements HttpInterceptor {
             ).pipe(); 
         }
 
+        // POST - Add Cours
+         if (req.method === 'POST' && req.url.endsWith('/api/cours')) {
+           console.log(`MockApiInterceptor: Intercepted POST /api/cours`, req.body);
+            const newCoursDto:CoursPedaDto = {id: this.nextId++,...req.body};
+            this.cours.push(newCoursDto)
 
+            console.log("New cours from api mock: "+newCoursDto);
+
+            return of(
+                new HttpResponse({
+                    status: 201,
+                    body: newCoursDto,
+                })
+            ).pipe(); 
+        }
+
+        // PUT - Update Cours
+         if (req.method === 'PUT' && req.url.includes('/api/cours/')) {
+           const id = this.extractId(req.url);
+            console.log(`MockApiInterceptor: Intercepted PUT /api/cours/${id}`, req.body);
+            const index = this.cours.findIndex(c => c.id === id);
+
+            if (index !== -1) {
+                this.cours[index] = {...this.cours[index], ...req.body};
+                console.log("Updated cours in api mock: "+this.cours[index]);
+                return of(
+                    new HttpResponse({
+                        status: 200,
+                        body: this.cours[index],
+                    })
+                ).pipe();
+            }
+        }
+
+        // Delete
+            if (req.method === 'DELETE' && req.url.includes('/api/cours/')) {
+              const id = this.extractId(req.url);
+              this.cours = this.cours.filter(c => c.id !== id);
+              console.log(`MockApiInterceptor: Intercepted DELETE /api/cours/${id}`);
+              return of(
+                new HttpResponse({
+                    status: 200,
+                })
+            ).pipe();
+        }
 
         return next.handle(req);
     }
